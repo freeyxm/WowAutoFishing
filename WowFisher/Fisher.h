@@ -18,6 +18,7 @@ class Fisher
     friend static UINT __stdcall FishingTheadProc(LPVOID param);
     friend class FisherStateCheckBait;
     friend class FisherStateBait;
+    friend class FisherStateBait2;
     friend class FisherStateThrowPole;
     friend class FisherStateFindFloat;
     friend class FisherStateWaitBite;
@@ -50,6 +51,9 @@ public:
     void SetHotkeyBite2(DWORD hotkey);
     void SetHotkeyBite3(DWORD hotkey);
 
+    void SetClassicMode(bool isClassic);
+    void SetBait2Pos(POINT point);
+
     int GetThrowCount();
     int GetFindFloatFailCount();
     int GetTimeoutCount();
@@ -60,6 +64,7 @@ public:
 
 private:
     void PressKeyboard(int key);
+    void PressKey(int key, const std::string& modifiers);
     void PressKey(int key);
 
     FisherStateMachine& GetStateMachine();
@@ -73,6 +78,8 @@ private:
     bool StartListenBite();
     void StopListenBite();
     bool HasBite() const;
+    bool IsBait2() const;
+    void DoBait2();
     bool Shaduf();
     void Jump();
     bool NeedJump() const;
@@ -89,6 +96,7 @@ private:
     time_t m_baitTime; // 上饵时间
     bool m_bHasBite; // 是否已咬钩
     POINT m_floatPoint;
+    POINT m_bait2Point;
 
     DWORD m_hotkeyThrow;
     DWORD m_hotkeyBite1;
@@ -112,6 +120,7 @@ private:
 
     bool m_bInited;
     bool m_bFishing;
+    bool m_bClassic;
 
     std::wstring m_wowPath;
     std::wstring m_screenshotPath;

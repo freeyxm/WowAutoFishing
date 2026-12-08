@@ -22,7 +22,9 @@ Fisher::Fisher(HWND hwnd, int x, int y, int w, int h)
     , m_bInited(false)
     , m_bFishing(false)
     , m_bHasBite(false)
+    , m_bClassic(false)
     , m_floatPoint()
+    , m_bait2Point()
     , m_hotkeyThrow(0)
     , m_hotkeyBite1(0)
     , m_hotkeyBite2(0)
@@ -79,6 +81,11 @@ void Fisher::SetMainHWnd(HWND hwnd)
 void Fisher::PressKeyboard(int key)
 {
     m_keyboard->PressKey(key & 0xff, (key >> 8) & 0xff);
+}
+
+void Fisher::PressKey(int key, const std::string& modifiers)
+{
+    m_keyboard->PressKey(key, modifiers);
 }
 
 void Fisher::PressKey(int key)
@@ -315,6 +322,20 @@ bool Fisher::HasBite() const
     return m_bHasBite;
 }
 
+bool Fisher::IsBait2() const
+{
+    return m_bClassic;
+}
+
+void Fisher::DoBait2()
+{
+    POINT p = m_bait2Point;
+    ::ClientToScreen(m_hWndWOW, &p);
+
+    m_mouse->SetCursorPos(p.x, p.y); // 重新设定鼠标，防止中间移动而在错误的位置。
+    m_mouse->ClickLeftButton();
+}
+
 // 提竿
 bool Fisher::Shaduf()
 {
@@ -408,6 +429,16 @@ void Fisher::SetHotkeyBite2(DWORD hotkey)
 void Fisher::SetHotkeyBite3(DWORD hotkey)
 {
     m_hotkeyBite3 = hotkey;
+}
+
+void Fisher::SetClassicMode(bool isClassic)
+{
+    m_bClassic = isClassic;
+}
+
+void Fisher::SetBait2Pos(POINT point)
+{
+    m_bait2Point = point;
 }
 
 int Fisher::GetThrowCount()

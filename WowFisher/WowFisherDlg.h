@@ -76,7 +76,9 @@ protected:
     CEdit* m_pEditSoundMin;
     CEdit* m_pEditMaxDtw;
     CEdit* m_pEditFishingTime;
+    CEdit* m_pEditBaitPos;
     CButton* m_pCbConsole;
+    CButton* m_pCbClassic;
 
     bool m_bStart;
     Fisher* m_pFisher;
@@ -98,4 +100,6 @@ public:
     afx_msg void OnBnClickedOk();
     afx_msg void OnBnClickedButtonReset();
     afx_msg void OnBnClickedCheckConsole();
+    afx_msg void OnBnClickedCheckClassic();
+    afx_msg void OnEnChangeEditBaitPos();
 };

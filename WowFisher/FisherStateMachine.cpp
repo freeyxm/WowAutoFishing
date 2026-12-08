@@ -3,6 +3,7 @@
 #include "FisherStateMachine.h"
 #include "FisherStateBase.h"
 #include "FisherStateBait.h"
+#include "FisherStateBait2.h"
 #include "FisherStateCheckBait.h"
 #include "FisherStateFindFloat.h"
 #include "FisherStateShaduf.h"
@@ -27,6 +28,7 @@ void FisherStateMachine::Init()
     AddState(CreateState(FisherStateType::FisherState_Start));
     AddState(CreateState(FisherStateType::FisherState_CheckBait));
     AddState(CreateState(FisherStateType::FisherState_Bait));
+    AddState(CreateState(FisherStateType::FisherState_Bait2));
     AddState(CreateState(FisherStateType::FisherState_ThrowPole));
     AddState(CreateState(FisherStateType::FisherState_FindFloat));
     AddState(CreateState(FisherStateType::FisherState_WaitBite));
@@ -44,6 +46,8 @@ FisherStateBase* FisherStateMachine::CreateState(FisherStateType state_type)
         return new FisherStateCheckBait(state_type, m_fisher);
     case FisherState_Bait:
         return new FisherStateBait(state_type, m_fisher);
+    case FisherState_Bait2:
+        return new FisherStateBait2(state_type, m_fisher);
     case FisherState_ThrowPole:
         return new FisherStateThrowPole(state_type, m_fisher);
     case FisherState_FindFloat:

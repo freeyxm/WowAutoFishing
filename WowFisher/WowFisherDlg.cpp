@@ -74,7 +74,9 @@ CWowFisherDlg::CWowFisherDlg(CWnd* pParent /*=NULL*/)
     , m_pEditSoundMin(NULL)
     , m_pEditMaxDtw(NULL)
     , m_pEditFishingTime(NULL)
+    , m_pEditBaitPos(NULL)
     , m_pCbConsole(NULL)
+    , m_pCbClassic(NULL)
     , m_bStart(false)
     , m_pFisher(NULL)
     , m_config(CONFIG_FILE)
@@ -107,6 +109,8 @@ BEGIN_MESSAGE_MAP(CWowFisherDlg, CDialogEx)
     ON_BN_CLICKED(IDOK, &CWowFisherDlg::OnBnClickedOk)
     ON_BN_CLICKED(IDC_BUTTON_RESET, &CWowFisherDlg::OnBnClickedButtonReset)
     ON_BN_CLICKED(IDC_CHECK_CONSOLE, &CWowFisherDlg::OnBnClickedCheckConsole)
+    ON_BN_CLICKED(IDC_CHECK_CLASSIC, &CWowFisherDlg::OnBnClickedCheckClassic)
+    ON_EN_CHANGE(IDC_EDIT_BAIT_POS, &CWowFisherDlg::OnEnChangeEditBaitPos)
 END_MESSAGE_MAP()
 
 
@@ -226,7 +230,17 @@ void CWowFisherDlg::SaveConfig()
     m_pEditFishingTime->GetWindowTextW(str);
     m_config.m_nFishingTime = _ttoi(str);
 
+    m_pEditBaitPos->GetWindowTextW(str);
+    // Parse the bait position values from the string (assuming format "x,y")
+    int x, y;
+    if (swscanf_s(str, L"%d,%d", &x, &y) == 2)
+    {
+        m_config.m_bait2Point.x = x;
+        m_config.m_bait2Point.y = y;
+    }
+
     m_config.m_bShowConsole = m_pCbConsole->GetCheck();
+    m_config.m_bClassicMode = m_pCbClassic->GetCheck();
 
     m_config.SaveConfig();
 }
@@ -253,7 +267,12 @@ void CWowFisherDlg::ApplyConfig()
     str.Format(L"%d", m_config.m_nFishingTime);
     m_pEditFishingTime->SetWindowTextW(str);
 
+    str.Format(L"%d,%d", m_config.m_bait2Point.x, m_config.m_bait2Point.y);
+    m_pEditBaitPos->SetWindowTextW(str);
+    m_pEditBaitPos->EnableWindow(m_config.m_bClassicMode == 1);
+
     m_pCbConsole->SetCheck(m_config.m_bShowConsole);
+    m_pCbClassic->SetCheck(m_config.m_bClassicMode);
 
     if (m_pFisher != NULL)
     {
@@ -270,6 +289,8 @@ void CWowFisherDlg::ApplyConfig()
         m_pFisher->SetFindFloatFailCount(m_config.m_nFloatCount);
         m_pFisher->SetMaxDtw(m_config.m_nMaxDtw);
         m_pFisher->SetFishingTime(m_config.m_nFishingTime);
+        m_pFisher->SetClassicMode(m_config.m_bClassicMode);
+        m_pFisher->SetBait2Pos(m_config.m_bait2Point);
     }
 }
 
@@ -294,9 +315,12 @@ bool CWowFisherDlg::InitComponents()
     m_pEditSoundMin = (CEdit*)GetDlgItem(IDC_EDIT_SOUND_MAX);
     m_pEditMaxDtw = (CEdit*)GetDlgItem(IDC_EDIT_MAX_DTW);
     m_pEditFishingTime = (CEdit*)GetDlgItem(IDC_EDIT_FISHING_TIME);
+    m_pEditBaitPos = (CEdit*)GetDlgItem(IDC_EDIT_BAIT_POS);
     m_pCbConsole = (CButton*)GetDlgItem(IDC_CHECK_CONSOLE);
+    m_pCbClassic = (CButton*)GetDlgItem(IDC_CHECK_CLASSIC);
 
     m_pBtnStart->EnableWindow(FALSE);
+    m_pEditBaitPos->EnableWindow(FALSE);
 
     return true;
 }
@@ -591,5 +615,24 @@ void CWowFisherDlg::OnBnClickedCheckConsole()
     else if (m_config.m_bShowConsole == 1)
     {
         OpenConsole();
+    }
+}
+
+void CWowFisherDlg::OnBnClickedCheckClassic()
+{
+    m_config.m_bClassicMode = m_pCbClassic->GetCheck();
+    m_pEditBaitPos->EnableWindow(m_config.m_bClassicMode == 1);
+}
+
+void CWowFisherDlg::OnEnChangeEditBaitPos()
+{
+    CString str;
+    m_pEditBaitPos->GetWindowTextW(str);
+    // Parse the bait position values from the string (assuming format "x,y")
+    int x, y;
+    if (swscanf_s(str, L"%d,%d", &x, &y) == 2)
+    {
+        m_config.m_bait2Point.x = x;
+        m_config.m_bait2Point.y = y;
     }
 }

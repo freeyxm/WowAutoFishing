@@ -78,6 +78,9 @@
     <ClInclude Include="FisherConfig.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FisherStateBait2.h">
+      <Filter>StateMachine</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="WowFisher.cpp">
@@ -127,6 +130,9 @@
     </ClCompile>
     <ClCompile Include="FisherConfig.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FisherStateBait2.cpp">
+      <Filter>StateMachine</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -25,12 +25,14 @@ public:
     int m_nTimeoutCount;
     int m_nFloatCount;
 
+    int m_bClassicMode;
     int m_bShowConsole;
 
     DWORD m_hotkeyThrow;
     DWORD m_hotkeyBite1;
     DWORD m_hotkeyBite2;
     DWORD m_hotkeyBite3;
+    POINT m_bait2Point;
 
     int m_nMaxDtw;
     int m_nFishingTime;

@@ -5,6 +5,7 @@ enum FisherStateType
     FisherState_Start,
     FisherState_CheckBait, // 检查状态
     FisherState_Bait, // 上鱼饵
+    FisherState_Bait2, // 上鱼饵(经典模式)
     FisherState_ThrowPole, // 甩竿
     FisherState_FindFloat, // 定位浮标
     FisherState_WaitBite, // 等待咬钩

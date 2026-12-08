@@ -228,6 +228,7 @@
     <ClInclude Include="Fisher.h" />
     <ClInclude Include="FisherConfig.h" />
     <ClInclude Include="FisherStateBait.h" />
+    <ClInclude Include="FisherStateBait2.h" />
     <ClInclude Include="FisherStateBase.h" />
     <ClInclude Include="FisherStateCheckBait.h" />
     <ClInclude Include="FisherStateDefine.h" />
@@ -249,6 +250,7 @@
     <ClCompile Include="Fisher.cpp" />
     <ClCompile Include="FisherConfig.cpp" />
     <ClCompile Include="FisherStateBait.cpp" />
+    <ClCompile Include="FisherStateBait2.cpp" />
     <ClCompile Include="FisherStateBase.cpp" />
     <ClCompile Include="FisherStateCheckBait.cpp" />
     <ClCompile Include="FisherStateFindFloat.cpp" />
