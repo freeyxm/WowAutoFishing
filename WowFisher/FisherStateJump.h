@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "FisherStateBase.h"
 class FisherStateJump :
     public FisherStateBase
