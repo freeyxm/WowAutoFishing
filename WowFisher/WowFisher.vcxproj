@@ -233,6 +233,7 @@
     <ClInclude Include="FisherStateJump.h" />
     <ClInclude Include="FisherStateMachine.h" />
     <ClInclude Include="FisherStatePullUp.h" />
+    <ClInclude Include="FisherStatePullUpByKey.h" />
     <ClInclude Include="FisherStateCasting.h" />
     <ClInclude Include="FisherStateWaitBite.h" />
     <ClInclude Include="FisherStateWaitFloatHide.h" />
@@ -254,6 +255,7 @@
     <ClCompile Include="FisherStateJump.cpp" />
     <ClCompile Include="FisherStateMachine.cpp" />
     <ClCompile Include="FisherStatePullUp.cpp" />
+    <ClCompile Include="FisherStatePullUpByKey.cpp" />
     <ClCompile Include="FisherStateCasting.cpp" />
     <ClCompile Include="FisherStateWaitBite.cpp" />
     <ClCompile Include="FisherStateWaitFloatHide.cpp" />

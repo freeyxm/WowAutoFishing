@@ -70,6 +70,7 @@ CWowFisherDlg::CWowFisherDlg(CWnd* pParent /*=NULL*/)
     , m_pHotKeyBite1(NULL)
     , m_pHotKeyBite2(NULL)
     , m_pHotKeyBite3(NULL)
+    , m_pHotKeyPullUp(NULL)
     , m_pEditSilentMax(NULL)
     , m_pEditSoundMin(NULL)
     , m_pEditMaxDtw(NULL)
@@ -216,6 +217,7 @@ void CWowFisherDlg::SaveConfig()
     m_config.m_hotkeyBite1 = m_pHotKeyBite1->GetHotKey();
     m_config.m_hotkeyBite2 = m_pHotKeyBite2->GetHotKey();
     m_config.m_hotkeyBite3 = m_pHotKeyBite3->GetHotKey();
+    m_config.m_hotkeyPullUp = m_pHotKeyPullUp->GetHotKey();
 
     CString str;
     m_pEditSilentMax->GetWindowTextW(str);
@@ -253,6 +255,7 @@ void CWowFisherDlg::ApplyConfig()
     m_pHotKeyBite1->SetHotKey(m_config.m_hotkeyBite1 & 0xff, (m_config.m_hotkeyBite1 >> 8) & 0xff);
     m_pHotKeyBite2->SetHotKey(m_config.m_hotkeyBite2 & 0xff, (m_config.m_hotkeyBite2 >> 8) & 0xff);
     m_pHotKeyBite3->SetHotKey(m_config.m_hotkeyBite3 & 0xff, (m_config.m_hotkeyBite3 >> 8) & 0xff);
+    m_pHotKeyPullUp->SetHotKey(m_config.m_hotkeyPullUp & 0xff, (m_config.m_hotkeyPullUp >> 8) & 0xff);
 
     CString str;
     str.Format(L"%d", m_config.m_nSilentMaxCount);
@@ -284,6 +287,7 @@ void CWowFisherDlg::ApplyConfig()
         m_pFisher->SetHotkeyBite1(m_config.m_hotkeyBite1);
         m_pFisher->SetHotkeyBite2(m_config.m_hotkeyBite2);
         m_pFisher->SetHotkeyBite3(m_config.m_hotkeyBite3);
+        m_pFisher->SetHotkeyPullUp(m_config.m_hotkeyPullUp);
         m_pFisher->SetThrowCount(m_config.m_nThrowCount);
         m_pFisher->SetTimeoutCount(m_config.m_nTimeoutCount);
         m_pFisher->SetFindFloatFailCount(m_config.m_nFloatCount);
@@ -311,6 +315,7 @@ bool CWowFisherDlg::InitComponents()
     m_pHotKeyBite1 = (CHotKeyCtrl*)GetDlgItem(IDC_HOTKEY_BAIT_1);
     m_pHotKeyBite2 = (CHotKeyCtrl*)GetDlgItem(IDC_HOTKEY_BAIT_2);
     m_pHotKeyBite3 = (CHotKeyCtrl*)GetDlgItem(IDC_HOTKEY_BAIT_3);
+    m_pHotKeyPullUp = (CHotKeyCtrl*)GetDlgItem(IDC_HOTKEY_PULL_UP);
     m_pEditSilentMax = (CEdit*)GetDlgItem(IDC_EDIT_SILENT_MIN);
     m_pEditSoundMin = (CEdit*)GetDlgItem(IDC_EDIT_SOUND_MAX);
     m_pEditMaxDtw = (CEdit*)GetDlgItem(IDC_EDIT_MAX_DTW);

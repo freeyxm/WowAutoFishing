@@ -32,6 +32,7 @@ public:
     DWORD m_hotkeyBite1;
     DWORD m_hotkeyBite2;
     DWORD m_hotkeyBite3;
+    DWORD m_hotkeyPullUp;
     POINT m_bait2Point;
 
     int m_nMaxDtw;

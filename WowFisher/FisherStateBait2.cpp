@@ -64,7 +64,7 @@ void FisherStateBait2::Update(int dt)
     case SubState::DoBait:
         m_fisher->DoBait2();
         m_sub_state = SubState::HideUI;
-        SetRandomTimer(5500);
+        SetRandomTimer(5200);
         break;
     case SubState::HideUI:
         m_fisher->PressKey('Z', "A");

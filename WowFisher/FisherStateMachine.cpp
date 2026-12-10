@@ -9,6 +9,7 @@
 #include "FisherStateFindFloat.h"
 #include "FisherStateWaitBite.h"
 #include "FisherStatePullUp.h"
+#include "FisherStatePullUpByKey.h"
 #include "FisherStateWaitFloatHide.h"
 #include "FisherStateJump.h"
 #include "Fisher.h"
@@ -33,6 +34,7 @@ void FisherStateMachine::Init()
     AddState(CreateState(FisherStateType::FisherState_FindFloat));
     AddState(CreateState(FisherStateType::FisherState_WaitBite));
     AddState(CreateState(FisherStateType::FisherState_PullUp));
+    AddState(CreateState(FisherStateType::FisherState_PullUpByKey));
     AddState(CreateState(FisherStateType::FisherState_WaitFloatHide));
     AddState(CreateState(FisherStateType::FisherState_Jump));
 }
@@ -56,6 +58,8 @@ FisherStateBase* FisherStateMachine::CreateState(FisherStateType state_type)
         return new FisherStateWaitBite(state_type, m_fisher);
     case FisherState_PullUp:
         return new FisherStatePullUp(state_type, m_fisher);
+    case FisherState_PullUpByKey:
+        return new FisherStatePullUpByKey(state_type, m_fisher);
     case FisherState_WaitFloatHide:
         return new FisherStateWaitFloatHide(state_type, m_fisher);
     case FisherState_Jump:

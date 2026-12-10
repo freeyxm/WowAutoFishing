@@ -39,7 +39,7 @@ void FisherStateCheckBait::Update(int dt)
 
     if (is_bait_timeout)
     {
-        if (m_fisher->HasFlag(FisherFlag::Classic))
+        if (m_fisher->HasFlag(FisherFlag::Classic) && !m_fisher->HasHotkeyPullUp())
             m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Bait2);
         else
             m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Bait);

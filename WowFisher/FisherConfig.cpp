@@ -19,6 +19,7 @@ FisherConfig::FisherConfig(LPCWSTR path)
     , m_hotkeyBite1(0)
     , m_hotkeyBite2(0)
     , m_hotkeyBite3(0)
+    , m_hotkeyPullUp(0)
     , m_nMaxDtw(10)
     , m_nFishingTime(0)
     , m_bait2Point()
@@ -52,6 +53,7 @@ bool FisherConfig::LoadConfig()
     m_hotkeyBite1 = GetPrivateProfileInt(L"HotkeyBite1", 0x33);
     m_hotkeyBite2 = GetPrivateProfileInt(L"HotkeyBite2", 0x34);
     m_hotkeyBite3 = GetPrivateProfileInt(L"HotkeyBite3", 0x35);
+    m_hotkeyPullUp = GetPrivateProfileInt(L"HotkeyPullUp", 0);
 
     m_bClassicMode = GetPrivateProfileInt(L"ClassicMode", 0);
     m_bait2Point.x = GetPrivateProfileInt(L"Bait2PointX", 0);
@@ -82,6 +84,7 @@ void FisherConfig::SaveConfig()
     WritePrivateProfileInt(L"HotkeyBite1", m_hotkeyBite1);
     WritePrivateProfileInt(L"HotkeyBite2", m_hotkeyBite2);
     WritePrivateProfileInt(L"HotkeyBite3", m_hotkeyBite3);
+    WritePrivateProfileInt(L"HotkeyPullUp", m_hotkeyPullUp);
 
     WritePrivateProfileInt(L"ClassicMode", m_bClassicMode);
     WritePrivateProfileInt(L"Bait2PointX", m_bait2Point.x);

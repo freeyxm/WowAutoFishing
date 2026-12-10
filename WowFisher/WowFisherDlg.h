@@ -72,6 +72,7 @@ protected:
     CHotKeyCtrl* m_pHotKeyBite1;
     CHotKeyCtrl* m_pHotKeyBite2;
     CHotKeyCtrl* m_pHotKeyBite3;
+    CHotKeyCtrl* m_pHotKeyPullUp;
     CEdit* m_pEditSilentMax;
     CEdit* m_pEditSoundMin;
     CEdit* m_pEditMaxDtw;

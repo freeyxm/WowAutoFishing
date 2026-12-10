@@ -353,6 +353,11 @@ void Fisher::PullUp()
     m_mouse->ClickRightButton();
 }
 
+// 交互键提竿
+void Fisher::PullUpByKey()
+{
+    this->PressKeyboard(m_hotkeyPullUp);
+}
 
 void Fisher::Jump()
 {
@@ -432,6 +437,16 @@ void Fisher::SetHotkeyBite2(DWORD hotkey)
 void Fisher::SetHotkeyBite3(DWORD hotkey)
 {
     m_hotkeyBite3 = hotkey;
+}
+
+void Fisher::SetHotkeyPullUp(DWORD hotkey)
+{
+    m_hotkeyPullUp = hotkey;
+}
+
+bool Fisher::HasHotkeyPullUp() const
+{
+    return this->m_hotkeyPullUp != 0;
 }
 
 void Fisher::SetClassicMode(bool value)

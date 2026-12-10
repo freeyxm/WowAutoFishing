@@ -10,6 +10,7 @@ enum FisherStateType
     FisherState_FindFloat, // 定位浮标
     FisherState_WaitBite, // 等待咬钩
     FisherState_PullUp, // 提竿
+    FisherState_PullUpByKey, // 提竿(交互键)
     FisherState_WaitFloatHide, // 等待浮标消失
     FisherState_Jump, // 跳跃
 };

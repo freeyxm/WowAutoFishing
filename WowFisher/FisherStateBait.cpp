@@ -46,7 +46,10 @@ void FisherStateBait::Update(int dt)
         if (m_fisher->m_hotkeyBite1 != 0)
         {
             m_fisher->PressKeyboard(m_fisher->m_hotkeyBite1);
-            SetRandomTimer(2100);
+            if (m_fisher->HasFlag(FisherFlag::Classic))
+                SetRandomTimer(5200);
+            else
+                SetRandomTimer(2100);
             return;
         }
     }

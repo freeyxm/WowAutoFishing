@@ -28,6 +28,7 @@ class Fisher
     friend class FisherStateFindFloat;
     friend class FisherStateWaitBite;
     friend class FisherStatePullUp;
+    friend class FisherStatePullUpByKey;
     friend class FisherStateWaitFloatHide;
     friend class FisherStateJump;
 public:
@@ -55,6 +56,8 @@ public:
     void SetHotkeyBite1(DWORD hotkey);
     void SetHotkeyBite2(DWORD hotkey);
     void SetHotkeyBite3(DWORD hotkey);
+    void SetHotkeyPullUp(DWORD hotkey);
+    bool HasHotkeyPullUp() const;
 
     void SetClassicMode(bool value);
     void SetBait2Pos(POINT point);
@@ -88,6 +91,7 @@ private:
     bool HasBite() const;
     void DoBait2();
     void PullUp();
+    void PullUpByKey();
     void Jump();
     bool NeedJump() const;
     void TurnEnd();
@@ -109,6 +113,7 @@ private:
     DWORD m_hotkeyBite1;
     DWORD m_hotkeyBite2;
     DWORD m_hotkeyBite3;
+    DWORD m_hotkeyPullUp;
 
     int m_throwCount;
     int m_findFloatFailCount;

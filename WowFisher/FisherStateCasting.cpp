@@ -32,6 +32,9 @@ void FisherStateCasting::Update(int dt)
 
     if (m_timer <= 0)
     {
-        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_FindFloat);
+        if (m_fisher->HasHotkeyPullUp())
+            m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_WaitBite);
+        else
+            m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_FindFloat);
     }
 }
