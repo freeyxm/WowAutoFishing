@@ -39,7 +39,7 @@ void FisherStateCheckBait::Update(int dt)
 
     if (is_bait_timeout)
     {
-        if (m_fisher->IsBait2())
+        if (m_fisher->HasFlag(FisherFlag::Classic))
             m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Bait2);
         else
             m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Bait);

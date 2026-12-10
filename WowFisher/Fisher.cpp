@@ -22,7 +22,7 @@ Fisher::Fisher(HWND hwnd, int x, int y, int w, int h)
     , m_bInited(false)
     , m_bFishing(false)
     , m_bHasBite(false)
-    , m_bClassic(false)
+    , m_flag(0)
     , m_floatPoint()
     , m_bait2Point()
     , m_hotkeyThrow(0)
@@ -91,6 +91,19 @@ void Fisher::PressKey(int key, const std::string& modifiers)
 void Fisher::PressKey(int key)
 {
     m_keyboard->PressKey(key);
+}
+
+bool Fisher::HasFlag(FisherFlag flag) const
+{
+    return (this->m_flag & flag) != 0;
+}
+
+void Fisher::SetFlag(FisherFlag flag, bool value)
+{
+    if (value)
+        m_flag |= flag;
+    else
+        m_flag &= ~flag;
 }
 
 bool Fisher::Start()
@@ -321,11 +334,6 @@ bool Fisher::HasBite() const
     return m_bHasBite;
 }
 
-bool Fisher::IsBait2() const
-{
-    return m_bClassic;
-}
-
 void Fisher::DoBait2()
 {
     POINT p = m_bait2Point;
@@ -426,9 +434,9 @@ void Fisher::SetHotkeyBite3(DWORD hotkey)
     m_hotkeyBite3 = hotkey;
 }
 
-void Fisher::SetClassicMode(bool isClassic)
+void Fisher::SetClassicMode(bool value)
 {
-    m_bClassic = isClassic;
+    SetFlag(FisherFlag::Classic, value);
 }
 
 void Fisher::SetBait2Pos(POINT point)

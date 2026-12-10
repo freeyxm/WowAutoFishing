@@ -8,6 +8,11 @@
 const int MAX_BAIT_TIME = 10 * 60; // 鱼饵持续时间，单位秒
 const int MAX_BITE_TIME = 23; // 最长等待咬钩时间，单位秒
 
+enum FisherFlag
+{
+    Classic = 0x01 << 0,
+};
+
 class MouseBase;
 class KeyboardBase;
 class FishingSoundListener;
@@ -51,7 +56,7 @@ public:
     void SetHotkeyBite2(DWORD hotkey);
     void SetHotkeyBite3(DWORD hotkey);
 
-    void SetClassicMode(bool isClassic);
+    void SetClassicMode(bool value);
     void SetBait2Pos(POINT point);
 
     int GetThrowCount();
@@ -72,13 +77,15 @@ private:
     void SetBaitTime(time_t time);
     time_t GetBaitTime() const;
 
+    bool HasFlag(FisherFlag flag) const;
+    void SetFlag(FisherFlag flag, bool value);
+
     void StartFishing();
     void Casting();
     bool FindFloat();
     bool StartListenBite();
     void StopListenBite();
     bool HasBite() const;
-    bool IsBait2() const;
     void DoBait2();
     void PullUp();
     void Jump();
@@ -120,7 +127,7 @@ private:
 
     bool m_bInited;
     bool m_bFishing;
-    bool m_bClassic;
+    int  m_flag;
 
     std::wstring m_wowPath;
     std::wstring m_screenshotPath;

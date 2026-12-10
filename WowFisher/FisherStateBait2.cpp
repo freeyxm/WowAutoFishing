@@ -5,7 +5,6 @@
 #include "Fisher.h"
 
 enum SubState {
-    None = 0,
     ShowUI = 1,
     PressBite = 2,
     DoBait = 3,
