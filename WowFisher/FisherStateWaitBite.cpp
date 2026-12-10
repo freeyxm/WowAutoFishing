@@ -18,8 +18,7 @@ void FisherStateWaitBite::OnEnter(void* param)
 {
     m_fisher->PrintStatus(L"等待上钩...\n");
     m_fisher->StartListenBite();
-
-    SetRandomTimer(MAX_BITE_TIME * 1000);
+    SetRandomTimer(m_fisher->GetMaxWaitBiteTime() * 1000);
 }
 
 void FisherStateWaitBite::OnLeave(void* param)

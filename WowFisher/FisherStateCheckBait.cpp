@@ -34,7 +34,7 @@ void FisherStateCheckBait::Update(int dt)
     else
     {
         time_t now = time(NULL);
-        is_bait_timeout = (now - bait_time) > (MAX_BAIT_TIME - MAX_BITE_TIME);
+        is_bait_timeout = (now - bait_time) > (m_fisher->GetMaxBaitTime() - m_fisher->GetMaxWaitBiteTime());
     }
 
     if (is_bait_timeout)

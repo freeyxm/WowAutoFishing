@@ -5,9 +5,6 @@
 #include <list>
 #include <string>
 
-const int MAX_BAIT_TIME = 10 * 60; // 鱼饵持续时间，单位秒
-const int MAX_BITE_TIME = 23; // 最长等待咬钩时间，单位秒
-
 enum FisherFlag
 {
     Classic = 0x01 << 0,
@@ -79,6 +76,8 @@ private:
 
     void SetBaitTime(time_t time);
     time_t GetBaitTime() const;
+    int GetMaxBaitTime() const;
+    int GetMaxWaitBiteTime() const;
 
     bool HasFlag(FisherFlag flag) const;
     void SetFlag(FisherFlag flag, bool value);

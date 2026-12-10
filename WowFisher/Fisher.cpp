@@ -231,6 +231,19 @@ time_t Fisher::GetBaitTime() const
     return m_baitTime;
 }
 
+int Fisher::GetMaxBaitTime() const
+{
+    return 10 * 60; // 10分钟
+}
+
+int Fisher::GetMaxWaitBiteTime() const
+{
+    if (HasFlag(FisherFlag::Classic))
+        return 30; // 30秒
+    else
+        return 22; // 22秒
+}
+
 // 甩竿
 void Fisher::Casting()
 {
