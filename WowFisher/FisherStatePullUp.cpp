@@ -1,30 +1,30 @@
 ﻿#pragma execution_character_set("utf-8")
 #include "stdafx.h"
-#include "FisherStateShaduf.h"
+#include "FisherStatePullUp.h"
 #include "FisherStateMachine.h"
 #include "Fisher.h"
 
 
-FisherStateShaduf::FisherStateShaduf(FisherStateType state_type, Fisher* fisher)
+FisherStatePullUp::FisherStatePullUp(FisherStateType state_type, Fisher* fisher)
     : FisherStateBase(state_type, fisher)
 {
 }
 
-FisherStateShaduf::~FisherStateShaduf()
+FisherStatePullUp::~FisherStatePullUp()
 {
 }
 
-void FisherStateShaduf::OnEnter(void* param)
+void FisherStatePullUp::OnEnter(void* param)
 {
-    m_fisher->Shaduf();
+    m_fisher->PullUp();
     m_timer = 500;
 }
 
-void FisherStateShaduf::OnLeave(void* param)
+void FisherStatePullUp::OnLeave(void* param)
 {
 }
 
-void FisherStateShaduf::Update(int dt)
+void FisherStatePullUp::Update(int dt)
 {
     FisherStateBase::Update(dt);
 

@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include "FisherStateBase.h"
-class FisherStateThrowPole :
+class FisherStatePullUp :
     public FisherStateBase
 {
 public:
-    FisherStateThrowPole(FisherStateType state_type, Fisher* fisher);
-    virtual ~FisherStateThrowPole();
+    FisherStatePullUp(FisherStateType state_type, Fisher* fisher);
+    virtual ~FisherStatePullUp();
 
     virtual void OnEnter(void* param) override;
     virtual void OnLeave(void* param) override;

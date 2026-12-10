@@ -219,12 +219,11 @@ time_t Fisher::GetBaitTime() const
 }
 
 // 甩竿
-bool Fisher::ThrowPole()
+void Fisher::Casting()
 {
     m_throwCount++;
     PressKeyboard(m_hotkeyThrow);
     ::SendMessage(m_hWndMain, WMU_UPDATE_STATISTICS, 0, 0);
-    return true;
 }
 
 static bool MatchFloatColor(char _r, char _g, char _b)
@@ -337,17 +336,13 @@ void Fisher::DoBait2()
 }
 
 // 提竿
-bool Fisher::Shaduf()
+void Fisher::PullUp()
 {
-    bool res = true;
-
     POINT p = m_floatPoint;
     ::ClientToScreen(m_hWndWOW, &p);
 
     m_mouse->SetCursorPos(p.x, p.y); // 重新设定鼠标，防止中间移动而在错误的位置。
     m_mouse->ClickRightButton();
-
-    return res;
 }
 
 

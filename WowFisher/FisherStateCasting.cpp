@@ -1,32 +1,32 @@
 ﻿#pragma execution_character_set("utf-8")
 #include "stdafx.h"
-#include "FisherStateThrowPole.h"
+#include "FisherStateCasting.h"
 #include "FisherStateMachine.h"
 #include "Fisher.h"
 
 
-FisherStateThrowPole::FisherStateThrowPole(FisherStateType state_type, Fisher* fisher)
+FisherStateCasting::FisherStateCasting(FisherStateType state_type, Fisher* fisher)
     : FisherStateBase(state_type, fisher)
 {
 }
 
-FisherStateThrowPole::~FisherStateThrowPole()
+FisherStateCasting::~FisherStateCasting()
 {
 }
 
-void FisherStateThrowPole::OnEnter(void* param)
+void FisherStateCasting::OnEnter(void* param)
 {
     m_fisher->PrintStatus(L"甩竿...\n");
-    m_fisher->ThrowPole();
+    m_fisher->Casting();
 
     SetRandomTimer(1500);
 }
 
-void FisherStateThrowPole::OnLeave(void* param)
+void FisherStateCasting::OnLeave(void* param)
 {
 }
 
-void FisherStateThrowPole::Update(int dt)
+void FisherStateCasting::Update(int dt)
 {
     FisherStateBase::Update(dt);
 

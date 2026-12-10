@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include "FisherStateBase.h"
-class FisherStateShaduf :
+class FisherStateCasting :
     public FisherStateBase
 {
 public:
-    FisherStateShaduf(FisherStateType state_type, Fisher* fisher);
-    virtual ~FisherStateShaduf();
+    FisherStateCasting(FisherStateType state_type, Fisher* fisher);
+    virtual ~FisherStateCasting();
 
     virtual void OnEnter(void* param) override;
     virtual void OnLeave(void* param) override;

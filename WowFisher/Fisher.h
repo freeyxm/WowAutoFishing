@@ -19,10 +19,10 @@ class Fisher
     friend class FisherStateCheckBait;
     friend class FisherStateBait;
     friend class FisherStateBait2;
-    friend class FisherStateThrowPole;
+    friend class FisherStateCasting;
     friend class FisherStateFindFloat;
     friend class FisherStateWaitBite;
-    friend class FisherStateShaduf;
+    friend class FisherStatePullUp;
     friend class FisherStateWaitFloatHide;
     friend class FisherStateJump;
 public:
@@ -73,14 +73,14 @@ private:
     time_t GetBaitTime() const;
 
     void StartFishing();
-    bool ThrowPole();
+    void Casting();
     bool FindFloat();
     bool StartListenBite();
     void StopListenBite();
     bool HasBite() const;
     bool IsBait2() const;
     void DoBait2();
-    bool Shaduf();
+    void PullUp();
     void Jump();
     bool NeedJump() const;
     void TurnEnd();

@@ -42,7 +42,7 @@ void FisherStateBait2::Update(int dt)
     {
         m_fisher->PrintStatus(L"未设置鱼饵按键.\n");
         m_fisher->SetBaitTime(time(NULL));
-        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_ThrowPole);
+        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Casting);
         return;
     }
 
@@ -74,7 +74,7 @@ void FisherStateBait2::Update(int dt)
         break;
     case SubState::Finish:
         m_fisher->SetBaitTime(time(NULL));
-        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_ThrowPole);
+        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Casting);
         break;
     }
 }

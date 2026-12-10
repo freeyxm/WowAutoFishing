@@ -34,7 +34,7 @@ void FisherStateWaitBite::Update(int dt)
     bool has_bite = m_fisher->HasBite();
     if (has_bite)
     {
-        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Shaduf);
+        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_PullUp);
     }
     else if (m_timer <= 0)
     {

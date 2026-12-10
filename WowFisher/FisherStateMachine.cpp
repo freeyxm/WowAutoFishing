@@ -5,10 +5,10 @@
 #include "FisherStateBait.h"
 #include "FisherStateBait2.h"
 #include "FisherStateCheckBait.h"
+#include "FisherStateCasting.h"
 #include "FisherStateFindFloat.h"
-#include "FisherStateShaduf.h"
-#include "FisherStateThrowPole.h"
 #include "FisherStateWaitBite.h"
+#include "FisherStatePullUp.h"
 #include "FisherStateWaitFloatHide.h"
 #include "FisherStateJump.h"
 #include "Fisher.h"
@@ -29,10 +29,10 @@ void FisherStateMachine::Init()
     AddState(CreateState(FisherStateType::FisherState_CheckBait));
     AddState(CreateState(FisherStateType::FisherState_Bait));
     AddState(CreateState(FisherStateType::FisherState_Bait2));
-    AddState(CreateState(FisherStateType::FisherState_ThrowPole));
+    AddState(CreateState(FisherStateType::FisherState_Casting));
     AddState(CreateState(FisherStateType::FisherState_FindFloat));
     AddState(CreateState(FisherStateType::FisherState_WaitBite));
-    AddState(CreateState(FisherStateType::FisherState_Shaduf));
+    AddState(CreateState(FisherStateType::FisherState_PullUp));
     AddState(CreateState(FisherStateType::FisherState_WaitFloatHide));
     AddState(CreateState(FisherStateType::FisherState_Jump));
 }
@@ -48,14 +48,14 @@ FisherStateBase* FisherStateMachine::CreateState(FisherStateType state_type)
         return new FisherStateBait(state_type, m_fisher);
     case FisherState_Bait2:
         return new FisherStateBait2(state_type, m_fisher);
-    case FisherState_ThrowPole:
-        return new FisherStateThrowPole(state_type, m_fisher);
+    case FisherState_Casting:
+        return new FisherStateCasting(state_type, m_fisher);
     case FisherState_FindFloat:
         return new FisherStateFindFloat(state_type, m_fisher);
     case FisherState_WaitBite:
         return new FisherStateWaitBite(state_type, m_fisher);
-    case FisherState_Shaduf:
-        return new FisherStateShaduf(state_type, m_fisher);
+    case FisherState_PullUp:
+        return new FisherStatePullUp(state_type, m_fisher);
     case FisherState_WaitFloatHide:
         return new FisherStateWaitFloatHide(state_type, m_fisher);
     case FisherState_Jump:

@@ -76,6 +76,6 @@ void FisherStateBait::Update(int dt)
     if (m_timer <= 0)
     {
         m_fisher->SetBaitTime(time(NULL));
-        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_ThrowPole);
+        m_fisher->GetStateMachine().GotoState(FisherStateType::FisherState_Casting);
     }
 }
