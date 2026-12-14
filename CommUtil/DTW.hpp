@@ -36,7 +36,7 @@ Numeric DTW<Numeric>::Calculate(const Numeric* v1, size_t len1, const Numeric* v
     if (len2 > N)
         len2 = N;
 
-    // Çå0
+    // æ¸…0
     for (size_t i = 0; i < M; ++i)
     {
         for (size_t j = 0; j < N; ++j)
@@ -46,7 +46,7 @@ Numeric DTW<Numeric>::Calculate(const Numeric* v1, size_t len1, const Numeric* v
         }
     }
 
-    // Ö¡Æ¥Åä¾àÀë¾ØÕó
+    // å¸§åŒ¹é…è·ç¦»çŸ©é˜µ
     for (size_t i = 0; i < len1; i++)
     {
         for (size_t j = 0; j < len2; j++)
@@ -56,7 +56,7 @@ Numeric DTW<Numeric>::Calculate(const Numeric* v1, size_t len1, const Numeric* v
         }
     }
 
-    // ³õÊ¼»¯ÀÛ»ı¾àÀë¾ØÕó
+    // åˆå§‹åŒ–ç´¯ç§¯è·ç¦»çŸ©é˜µ
     m_cost[0][0] = m_dist[0][0];
     for (size_t i = 1; i < len1; i++)
     {
@@ -66,7 +66,7 @@ Numeric DTW<Numeric>::Calculate(const Numeric* v1, size_t len1, const Numeric* v
     {
         m_cost[0][j] = m_cost[0][j - 1] + m_dist[0][j];
     }
-    // ÀÛ»ı¾àÀë¾ØÕó
+    // ç´¯ç§¯è·ç¦»çŸ©é˜µ
     Numeric d1, d2, d3;
     for (size_t i = 1; i < len1; i++)
     {

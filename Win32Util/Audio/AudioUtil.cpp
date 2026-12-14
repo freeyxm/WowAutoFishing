@@ -1,4 +1,3 @@
-#pragma execution_character_set("utf-8")
 #include "stdafx.h"
 #include "AudioUtil.h"
 #include <functiondiscoverykeys.h>

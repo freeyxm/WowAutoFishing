@@ -1,5 +1,4 @@
 ﻿#pragma once
-#pragma execution_character_set("utf-8")
 #include "Win32Util/Audio/Extend/AudioRenderer.h"
 #include "Win32Util/Keyboard/KeyboardBackground.h"
 #include <string>

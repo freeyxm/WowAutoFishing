@@ -1,5 +1,4 @@
 ﻿#pragma once
-#pragma execution_character_set("utf-8")
 #include <Windows.h>
 #include <mmdeviceapi.h>
 #include <Audioclient.h>

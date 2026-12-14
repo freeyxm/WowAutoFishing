@@ -1,5 +1,4 @@
-﻿#pragma execution_character_set("utf-8")
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "NpcScanAlertor.h"
 #include "Win32Util/Image/ImageUtil.h"
 #include "Win32Util/Util/Utility.h"

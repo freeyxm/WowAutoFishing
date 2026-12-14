@@ -1,4 +1,4 @@
-﻿#include "VectorUtil.hpp"
+#include "VectorUtil.hpp"
 
 namespace comm_util
 {

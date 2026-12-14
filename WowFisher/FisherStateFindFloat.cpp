@@ -1,5 +1,4 @@
-﻿#pragma execution_character_set("utf-8")
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "FisherStateFindFloat.h"
 #include "FisherStateMachine.h"
 #include "Fisher.h"
